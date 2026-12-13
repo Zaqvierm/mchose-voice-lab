@@ -1,7 +1,15 @@
 {
   "sourceUrl": "https://cdn.mchose.com.cn/OTA/PC/prod/otaFile/otaConfig_prod.json",
   "fetchedAt": "2026-11-13T14:29:53.048611+00:00",
-  "scopeNote": "13 official headset images for 8 wireless models. AAC/ACT editing: 9 images / 5 models. Other formats are original-download-only. Hardware proof remains X9 English 1003 Power On only.",
+  "scopeNote": "13 official headset images for 8 wireless models. AAC/ACT editing: 9 images / 5 models. Other formats are original-download-only. The unofficial Russian preset is headset-tested on X9 English 1003.",
+  "voicePresets": [
+    {
+      "id": "x9-1003-ru-unofficial",
+      "base": "x9-1003",
+      "sha256": "277a3065778f73460a96174af93dda33f9ea1b089881ed6072cdcf4d0bb317a8",
+      "bytes": 746496
+    }
+  ],
   "firmwares": [
     {
       "id": "g9pro-0026",

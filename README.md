@@ -6,7 +6,7 @@ MCHOSE voice prompt editing and firmware audio research: AAC/ACT in the browser,
 
 **[Open the editor](https://zaqvierm.github.io/mchose-voice-lab/)** · [Official PC updater](https://cdn.mchose.com.cn/OTA/PC/prod/index.html#/select)
 
-**Russian · Unofficial.** X9 1003 and V9 Pro 1015 builds are awaiting headset testing. Other versions do not have a Russian build yet. [Report your model, headset firmware version and test results](https://github.com/Zaqvierm/mchose-voice-lab/issues/2).
+**Russian · Unofficial.** [X9 1003 is headset-tested](docs/x9-russian-validation.md) and available as an editable preset in the editor. V9 Pro 1015 still needs playback testing. Other versions do not have a Russian build yet. [Report your model, headset firmware version and test results](https://github.com/Zaqvierm/mchose-voice-lab/issues/2).
 
 For questions and requests, [open a GitHub issue](https://github.com/Zaqvierm/mchose-voice-lab/issues) or [message @Zaqvierm on Telegram](https://t.me/Zaqvierm).
 

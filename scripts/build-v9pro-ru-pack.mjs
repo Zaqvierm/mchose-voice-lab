@@ -14,11 +14,13 @@ import {
   wrapAct,
 } from "../src/firmware.mjs";
 
-// The base image is not distributed. Obtain the exact official V9 Pro 1015
-// headset image and verify its digest before using this experimental recipe.
-const BASE_SHA256 =
-  "4893aba8c1b8b6007c7bc4a6a7d5b4c449787773a4b720313e23e87eb4dc290b";
-const PROMPTS = [
+const [baseArg, promptsArg, outputArg, profile] = process.argv.slice(2);
+if (profile && profile !== "--x9") throw new Error("Unknown voice pack profile");
+const isX9 = profile === "--x9";
+const BASE_SHA256 = isX9
+  ? "9b9780a4434a12e6fbcca08ccbd5d2af97f80158f76c7fa14e66e2b17198368c"
+  : "4893aba8c1b8b6007c7bc4a6a7d5b4c449787773a4b720313e23e87eb4dc290b";
+const ALL_PROMPTS = [
   ["V_BATLOW", "Низкий заряд батареи."],
   ["V_BATTLO", "Очень низкий заряд."],
   ["V_BT", "Режим блютус."],
@@ -39,10 +41,10 @@ const PROMPTS = [
   ["V_USBDIS", "Донгл отключён."],
 ];
 
-const [baseArg, promptsArg, outputArg] = process.argv.slice(2);
+const PROMPTS = isX9 ? ALL_PROMPTS.filter(([id]) => id !== "V_BATTLO") : ALL_PROMPTS;
 if (!baseArg || !promptsArg || !outputArg) {
   console.error(
-    "Usage: node scripts/build-v9pro-ru-pack.mjs STOCK_1015.bin PROMPTS_DIR OUTPUT.bin\n" +
+    "Usage: node scripts/build-v9pro-ru-pack.mjs STOCK.bin PROMPTS_DIR OUTPUT.bin [--x9]\n" +
       "PROMPTS_DIR must contain one reviewed <resource-id>.mp3 for every ID in the script.",
   );
   process.exit(2);
@@ -138,17 +140,22 @@ for (const [name, bytes] of originalVoices) {
   }
 }
 
+const outputSha256 = await sha256(image);
+if (isX9 && outputSha256 !== "277a3065778f73460a96174af93dda33f9ea1b089881ed6072cdcf4d0bb317a8") {
+  throw new Error("X9 voice pack differs from the hardware-tested image");
+}
 await writeFile(outputPath, image);
 const report = {
-  model: "MCHOSE V9 Pro",
-  headsetFirmware: "1015",
+  model: isX9 ? "MCHOSE X9" : "MCHOSE V9 Pro",
+  headsetFirmware: isX9 ? "1003" : "1015",
+  voiceAuthor: "mrjonick228-sketch",
   baseSha256,
-  outputSha256: await sha256(image),
+  outputSha256,
   outputBytes: image.length,
   replacedResources: PROMPTS.map(([id, text]) => ({ id, text })),
   protectedPartitionsUnchanged: true,
   otherPromptsUnchanged: true,
-  hardwareStatus: "Experimental. The project author's custom image was accepted by the official updater; playback of every prompt is not independently verified.",
+  hardwareStatus: isX9 ? "Playback confirmed by the X9 owner. See docs/x9-russian-validation.md." : "Experimental. The project author's custom image was accepted by the official updater; playback of every prompt is not independently verified.",
 };
 await writeFile(`${outputPath}.json`, `${JSON.stringify(report, null, 2)}\n`);
 console.log(JSON.stringify(report, null, 2));

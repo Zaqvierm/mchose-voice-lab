@@ -6,7 +6,7 @@
 
 **[Открыть редактор](https://zaqvierm.github.io/mchose-voice-lab/)** · [Официальный обновлятор для ПК](https://cdn.mchose.com.cn/OTA/PC/prod/index.html#/select)
 
-**Русская · неофициальная.** Сборки X9 1003 и V9 Pro 1015 ждут проверки на гарнитурах. Для других версий русской прошивки пока нет. [Сообщите модель, версию гарнитуры и результаты проверки](https://github.com/Zaqvierm/mchose-voice-lab/issues/2).
+**Русская · неофициальная.** [X9 1003 проверена на гарнитуре](docs/x9-russian-validation.md) и доступна как редактируемый пресет. V9 Pro 1015 ждёт проверки воспроизведения. Для других версий русской прошивки пока нет. [Сообщите модель, версию гарнитуры и результаты проверки](https://github.com/Zaqvierm/mchose-voice-lab/issues/2).
 
 Если есть вопросы или предложения, [создайте issue на GitHub](https://github.com/Zaqvierm/mchose-voice-lab/issues) или [напишите @Zaqvierm в Telegram](https://t.me/Zaqvierm).
 

@@ -12,10 +12,11 @@
   ],
   "type": "module",
   "scripts": {
-    "dev": "npm run prepare-core && npm run prepare-firmware && vite --host 127.0.0.1",
+    "dev": "npm run prepare-core && npm run prepare-firmware && npm run prepare-voice-presets && vite --host 127.0.0.1",
     "prepare-core": "node scripts/prepare-core.mjs",
     "prepare-firmware": "node scripts/fetch-firmware.mjs",
-    "build": "npm run prepare-core && npm run prepare-firmware && vite build --base=./ && node scripts/prerender-copy.mjs",
+    "prepare-voice-presets": "node scripts/build-v9pro-ru-pack.mjs public/firmware/x9-1003.bin assets/v9pro-ru public/firmware/x9-1003-ru-unofficial.bin --x9",
+    "build": "npm run prepare-core && npm run prepare-firmware && npm run prepare-voice-presets && vite build --base=./ && node scripts/prerender-copy.mjs",
     "test": "node --test tests/*.test.mjs",
     "preview": "vite preview --host 127.0.0.1"
   },

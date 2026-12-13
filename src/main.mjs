@@ -226,6 +226,7 @@ function option(value, label, disabled = false) {
   return o;
 }
 function catalogLanguage(e) {
+  if (e.voicePreset) return t("russianVoicePreset");
   if (e.language === "en") return "English";
   if (e.language === "zh") return "中文";
   if (e.sourceType === "1") return t("foreignFirmware");
@@ -251,11 +252,16 @@ function renderCatalogVariants(previous = "") {
   $("firmware-language").replaceChildren(
     ...entries.map((e) => option(e.id, `${catalogLanguage(e)} — ${e.version}`)),
   );
+  if (entries.some((e) => e.id === "v9pro-1015")) {
+    $("firmware-language").append(
+      option("v9pro-1015-ru-pending", `${t("russianVoicePreset")} — 1015 · ${t("voicePresetPending")}`, true),
+    );
+  }
   if (entries.some((e) => e.id === previous))
     $("firmware-language").value = previous;
   else {
     const preferred =
-      entries.find((e) => e.language === getLanguage()) ||
+      entries.find((e) => !e.voicePreset && e.language === getLanguage()) ||
       entries.find((e) => e.language === "en");
     if (preferred) $("firmware-language").value = preferred.id;
   }
@@ -263,10 +269,11 @@ function renderCatalogVariants(previous = "") {
   $("catalog-version").textContent = e
     ? `${t("version")}: ${e.version} / ${fmt(e.bytes)} ${t("bytes")}${e.customization === "original-only" ? " · " + t("originalOnly") : ""}`
     : "";
+  $("voice-preset-credit").hidden = !e?.voicePreset;
   $("stock-download").hidden = !e;
   $("offline-tools-link").hidden = !e || !e.offlineExperimental;
   if (e) {
-    $("stock-download").textContent = t("stockDownload");
+    $("stock-download").textContent = t(e.voicePreset ? "voicePresetDownload" : "stockDownload");
   }
   $("load-stock").textContent = t("loadStock");
   controls();
@@ -916,7 +923,7 @@ $("stock-download").onclick = () =>
     const data = new Uint8Array(await response.arrayBuffer());
     if (data.length !== e.bytes) fail("badChecksum");
     const digest =
-      e.customization === "original-only"
+      e.voicePreset || e.customization === "original-only"
         ? Array.from(
             new Uint8Array(await crypto.subtle.digest("SHA-256", data)),
             (b) => b.toString(16).padStart(2, "0"),
@@ -924,8 +931,9 @@ $("stock-download").onclick = () =>
         : (await scanFirmware(data)).digest;
     if (digest !== e.sha256) fail("badChecksum");
     const model = e.model.replace(/[^A-Za-z0-9+_-]+/g, "-");
-    download(data, `${model}-${e.language}-${e.version}-ORIGINAL.bin`);
-    message("stockSaved", "good");
+    const edition = e.voicePreset ? "Russian-Unofficial" : `${e.language}-ORIGINAL`;
+    download(data, `${model}-headset-${e.version}-${edition}.bin`);
+    message(e.voicePreset ? "voicePresetSaved" : "stockSaved", "good");
   });
 $("load-stock").onclick = () =>
   action(async () => {
@@ -978,6 +986,12 @@ try {
   if (!response.ok) throw new Error(response.status);
   const catalog = await response.json();
   state.catalog = catalog.firmwares.filter((e) => e.kind === "headset");
+  const presets = (catalog.voicePresets ?? []).map(({ base, ...preset }) => {
+    const original = state.catalog.find((entry) => entry.id === base);
+    if (!original) throw new Error(`Missing factory profile for ${preset.id}`);
+    return { ...original, ...preset, language: "ru", voicePreset: true };
+  });
+  state.catalog.push(...presets);
   renderCatalog(false);
   controls();
 } catch (e) {
