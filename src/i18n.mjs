@@ -23,6 +23,9 @@ const messages = {
     baseHint: "Используйте оригинальный, немодифицированный образ.",
     catalogLoading: "Загружаем каталог…",
     catalogScope: "Образы из официального PC-каталога MCHOSE.",
+    russianPackStatus:
+      "Русская · неофициальная: X9 1003 и V9 Pro 1015 ждут проверки на гарнитурах. Для других версий русской прошивки пока нет.",
+    russianPackTesting: "Сообщить модель и результаты проверки",
     baseEmpty: "Прошивка ещё не выбрана",
     baseVerified: "База проверена",
     baseInspected: "Файл прочитан",
@@ -132,6 +135,9 @@ const messages = {
     baseHint: "Use an original, unmodified firmware image.",
     catalogLoading: "Loading catalog…",
     catalogScope: "Images from the official MCHOSE PC updater catalog.",
+    russianPackStatus:
+      "Russian · Unofficial: X9 1003 and V9 Pro 1015 are awaiting headset testing. Other versions do not have a Russian build yet.",
+    russianPackTesting: "Report your model and test results",
     baseEmpty: "No firmware selected",
     baseVerified: "Base verified",
     baseInspected: "Image inspected",
@@ -239,6 +245,9 @@ const messages = {
     baseHint: "请使用未经修改的原始固件。",
     catalogLoading: "正在加载目录…",
     catalogScope: "镜像来自官方 MCHOSE PC 升级目录。",
+    russianPackStatus:
+      "非官方俄语提示音：X9 1003 和 V9 Pro 1015 等待实机验证。其他版本暂未提供俄语固件。",
+    russianPackTesting: "反馈耳机型号和测试结果",
     baseEmpty: "尚未选择固件",
     baseVerified: "基础固件已验证",
     baseInspected: "固件已读取",
