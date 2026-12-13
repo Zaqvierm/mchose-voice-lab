@@ -8,6 +8,8 @@ MCHOSE 提示音编辑与固件音频研究：浏览器支持 AAC/ACT，实验�
 
 **非官方俄语提示音。** X9 1003 和 V9 Pro 1015 等待实机验证。其他版本暂未提供俄语固件。[请反馈耳机型号、固件版本和测试结果](https://github.com/Zaqvierm/mchose-voice-lab/issues/2)。
 
+如有疑问或建议，请[提交 GitHub Issue](https://github.com/Zaqvierm/mchose-voice-lab/issues)或[在 Telegram 联系 @Zaqvierm](https://t.me/Zaqvierm)。
+
 ## 功能
 
 - 从目录加载已校验的原始固件，或选择本地镜像。
